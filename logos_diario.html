@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LOGOS">
+<title>LOGOS — Autoconsciência Diária</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0a1628;
+  --navy2:#0f1f3d;
+  --navy3:#162847;
+  --navy4:#1e3460;
+  --gold:#c9a84c;
+  --gold2:#e8c97a;
+  --gold3:#f5e0a0;
+  --gold-dim:#8a6f2e;
+  --text:#e8e4d8;
+  --text2:#a09880;
+  --text3:#6a5f4a;
+  --border:rgba(201,168,76,0.15);
+  --border2:rgba(201,168,76,0.3);
+  --danger:#e2724a;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--navy);color:var(--text);font-family:'Jost',sans-serif;font-weight:300}
+
+/* SCREENS */
+.screen{display:none;position:fixed;inset:0;flex-direction:column;overflow:hidden}
+.screen.active{display:flex}
+
+/* ===================== CONFIG ===================== */
+#cfg{background:var(--navy);align-items:center;justify-content:center;overflow-y:auto;padding:2rem 1.5rem}
+.cfg-inner{width:100%;max-width:380px}
+.logo-cfg{text-align:center;margin-bottom:2.5rem}
+.logo-mark{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold2);letter-spacing:0.2em;font-weight:300;line-height:1}
+.logo-sub{font-size:0.62rem;letter-spacing:0.4em;color:var(--text3);text-transform:uppercase;margin-top:0.4rem}
+.cfg-card{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.cfg-section-title{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.cfg-field{margin-bottom:1.2rem}
+.cfg-label{font-size:0.72rem;color:var(--text2);margin-bottom:0.4rem;display:block}
+.cfg-input{width:100%;background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1rem;color:var(--text);font-family:'Jost',sans-serif;font-size:0.82rem;outline:none;transition:border-color 0.2s;-webkit-appearance:none}
+.cfg-input:focus{border-color:var(--gold)}
+.cfg-input::placeholder{color:var(--text3)}
+.cfg-help{font-size:0.66rem;color:var(--text3);margin-top:0.35rem;line-height:1.5}
+.cfg-help b{color:var(--gold-dim)}
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:10px;padding:1rem;color:var(--navy);font-family:'Jost',sans-serif;font-size:0.88rem;font-weight:500;letter-spacing:0.08em;cursor:pointer;transition:opacity 0.2s;margin-top:0.5rem}
+.btn-primary:active{opacity:0.85}
+.btn-ghost{width:100%;background:none;border:none;color:var(--text3);font-family:'Jost',sans-serif;font-size:0.72rem;cursor:pointer;padding:0.8rem;margin-top:0.3rem;text-decoration:underline;text-underline-offset:3px}
+.cfg-err{font-size:0.72rem;color:var(--danger);margin-top:0.6rem;text-align:center;display:none;padding:0.5rem;background:rgba(226,114,74,0.1);border-radius:6px}
+.cfg-steps{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;margin-bottom:1rem}
+.step-item{display:flex;gap:0.8rem;margin-bottom:0.9rem;align-items:flex-start}
+.step-item:last-child{margin-bottom:0}
+.step-num{width:22px;height:22px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--gold);flex-shrink:0;margin-top:1px}
+.step-text{font-size:0.72rem;color:var(--text2);line-height:1.6}
+.step-text b{color:var(--gold3)}
+
+/* ===================== HOME ===================== */
+#home{background:var(--navy)}
+.home-header{padding:3rem 1.5rem 1.2rem;background:linear-gradient(180deg,var(--navy2) 0%,transparent 100%);flex-shrink:0}
+.home-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold2);letter-spacing:0.15em;font-weight:300}
+.home-tagline{font-size:0.6rem;letter-spacing:0.3em;color:var(--text3);text-transform:uppercase;margin-top:0.15rem}
+.home-date-str{font-size:0.72rem;color:var(--text2);margin-top:0.6rem}
+.home-scroll{flex:1;overflow-y:auto;padding:1rem 1.5rem 6rem;-webkit-overflow-scrolling:touch}
+.memory-card{background:linear-gradient(135deg,rgba(201,168,76,0.07),rgba(201,168,76,0.02));border:1px solid var(--border2);border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:1.5rem}
+.memory-tag{font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+.memory-preview{font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--text2);line-height:1.7;font-style:italic}
+.section-label{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--text3);margin-bottom:0.75rem}
+.entry-card{background:var(--navy2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.6rem;cursor:pointer;transition:border-color 0.2s,background 0.2s;-webkit-tap-highlight-color:transparent}
+.entry-card:active{background:var(--navy3);border-color:var(--border2)}
+.ec-row{display:flex;justify-content:space-between;align-items:center}
+.ec-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text)}
+.ec-badge{font-size:0.65rem;color:var(--text3)}
+.ec-preview{font-size:0.72rem;color:var(--text3);margin-top:0.3rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty-state{text-align:center;padding:4rem 1rem 2rem;color:var(--text3)}
+.empty-glyph{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold-dim);opacity:0.3;margin-bottom:1rem}
+.empty-state p{font-size:0.78rem;line-height:1.8}
+.fab{position:fixed;bottom:2rem;right:1.5rem;width:58px;height:58px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:50%;font-size:1.8rem;font-weight:200;color:var(--navy);cursor:pointer;box-shadow:0 6px 24px rgba(201,168,76,0.35);display:flex;align-items:center;justify-content:center;z-index:50;transition:transform 0.15s}
+.fab:active{transform:scale(0.93)}
+
+/* ===================== ENTRY ===================== */
+#entry{background:var(--navy)}
+.entry-topbar{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(10,22,40,0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0.9rem 1.2rem;display:flex;align-items:center;gap:0.8rem;padding-top:calc(0.9rem + env(safe-area-inset-top))}
+.btn-back{background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer;padding:0.1rem 0.3rem;line-height:1}
+.entry-title-bar{flex:1;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-save{background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:7px;padding:0.45rem 1.1rem;color:var(--navy);font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;cursor:pointer;flex-shrink:0}
+.btn-save:active{opacity:0.85}
+.entry-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:calc(56px + env(safe-area-inset-top))}
+.entry-content{padding:1.5rem 1.5rem 5rem}
+
+/* Form */
+.fsec{margin-bottom:2.5rem}
+.fsec-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold2);margin-bottom:1.3rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem}
+.fgroup{margin-bottom:1.5rem}
+.fq{font-size:0.78rem;color:var(--gold3);margin-bottom:0.25rem;line-height:1.5;font-weight:400}
+.fhint{font-size:0.66rem;color:var(--text3);font-style:italic;margin-bottom:0.5rem;line-height:1.5}
+textarea{width:100%;background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:0.75rem 0.9rem;color:var(--text);font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:300;outline:none;resize:none;min-height:72px;transition:border-color 0.2s;line-height:1.65;-webkit-appearance:none}
+textarea:focus{border-color:var(--gold)}
+textarea::placeholder{color:var(--text3)}
+input[type=text],input[type=time],input[type=number]{width:100%;background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:0.7rem 0.9rem;color:var(--text);font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:300;outline:none;transition:border-color 0.2s;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,input[type=time]:focus,input[type=number]:focus{border-color:var(--gold)}
+input::placeholder{color:var(--text3)}
+input[type=time]{color-scheme:dark}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.emotion-grid{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.4rem}
+.emotion-btn{background:var(--navy3);border:1px solid var(--border);border-radius:20px;padding:0.35rem 0.8rem;font-size:0.7rem;color:var(--text2);cursor:pointer;transition:all 0.2s;font-family:'Jost',sans-serif;white-space:nowrap}
+.emotion-btn.sel{background:rgba(201,168,76,0.12);border-color:var(--gold);color:var(--gold2)}
+.tag-list{display:flex;flex-direction:column;gap:0.4rem}
+.tag-row{display:flex;gap:0.4rem;align-items:center}
+.tag-row input{flex:1;background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.8rem;color:var(--text);font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:300;outline:none;transition:border-color 0.2s;-webkit-appearance:none}
+.tag-row input:focus{border-color:var(--gold)}
+.btn-add{background:none;border:1px solid var(--border);border-radius:7px;padding:0.45rem 0.8rem;color:var(--text3);font-size:0.7rem;cursor:pointer;margin-top:0.4rem;font-family:'Jost',sans-serif;transition:border-color 0.2s}
+.btn-add:active{border-color:var(--gold)}
+
+/* ===================== OVERLAY ===================== */
+.overlay{position:fixed;inset:0;background:rgba(10,22,40,0.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:100;backdrop-filter:blur(4px)}
+.overlay.show{display:flex}
+.dots{display:flex;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:blink 1s infinite alternate}
+.dot:nth-child(2){animation-delay:0.2s}
+.dot:nth-child(3){animation-delay:0.4s}
+@keyframes blink{from{opacity:0.2}to{opacity:1}}
+.overlay-text{font-size:0.78rem;color:var(--text2);letter-spacing:0.15em}
+
+/* TOAST */
+.toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%);background:rgba(201,168,76,0.12);border:1px solid var(--gold);border-radius:8px;padding:0.6rem 1.4rem;font-size:0.75rem;color:var(--gold2);opacity:0;transition:opacity 0.3s;z-index:200;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1}
+
+/* Divider */
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0.5rem 0 1.5rem}
+</style>
+</head>
+<body>
+
+<!-- =================== CONFIG SCREEN =================== -->
+<div id="cfg" class="screen active">
+<div class="cfg-inner">
+  <div class="logo-cfg">
+    <div class="logo-mark">LOGOS</div>
+    <div class="logo-sub">Autoconsciência Diária</div>
+  </div>
+
+  <div class="cfg-steps">
+    <div class="cfg-section-title">Como configurar</div>
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-text">Acessa <b>notion.so/my-integrations</b>, cria uma integração e copia o <b>Token de acesso</b></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-text">O ID do teu banco é <b>35c55d091dff808e9c4fd7ef216bbdc9</b> — já preenchido abaixo</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-text">No Notion, abre o banco → <b>3 pontinhos → Connections → adiciona tua integração</b></div>
+    </div>
+  </div>
+
+  <div class="cfg-card">
+    <div class="cfg-section-title">Credenciais</div>
+    <div class="cfg-field">
+      <label class="cfg-label">Token de integração</label>
+      <input class="cfg-input" id="cfg-token" placeholder="secret_xxxxxxxxxxxxxxxxxx" autocomplete="off" />
+      <div class="cfg-help">Começa com <b>secret_</b> — encontras em notion.so/my-integrations</div>
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">ID do banco de dados</label>
+      <input class="cfg-input" id="cfg-db" value="35c55d091dff808e9c4fd7ef216bbdc9" autocomplete="off" />
+      <div class="cfg-help">Já preenchido com o ID identificado na tua URL do Notion</div>
+    </div>
+    <div class="cfg-err" id="cfg-err"></div>
+  </div>
+
+  <button class="btn-primary" onclick="saveConfig()">Conectar ao Notion →</button>
+  <button class="btn-ghost" onclick="useLocal()">Usar sem Notion (dados só locais)</button>
+</div>
+</div>
+
+<!-- =================== HOME SCREEN =================== -->
+<div id="home" class="screen">
+  <div class="home-header">
+    <div class="home-logo">LOGOS</div>
+    <div class="home-tagline">Autoconsciência Diária</div>
+    <div class="home-date-str" id="home-date"></div>
+  </div>
+  <div class="home-scroll">
+    <div class="memory-card" id="memory-card" style="display:none">
+      <div class="memory-tag">✦ Um ano atrás, neste dia</div>
+      <div class="memory-preview" id="memory-text"></div>
+    </div>
+    <div class="section-label">Entradas</div>
+    <div id="entries-list"></div>
+  </div>
+  <button class="fab" onclick="openNew()">+</button>
+</div>
+
+<!-- =================== ENTRY SCREEN =================== -->
+<div id="entry" class="screen">
+  <div class="entry-topbar">
+    <button class="btn-back" onclick="goHome()">←</button>
+    <div class="entry-title-bar" id="entry-title">Nova entrada</div>
+    <button class="btn-save" onclick="saveEntry()">Salvar</button>
+  </div>
+  <div class="entry-scroll">
+  <div class="entry-content">
+
+    <!-- CABEÇALHO -->
+    <div class="fsec">
+      <div class="fgroup">
+        <div class="fq">Sentimento geral do dia</div>
+        <div class="emotion-grid" id="emotions">
+          <button class="emotion-btn" onclick="pickEmotion(this,'🌟 Excelente')">🌟 Excelente</button>
+          <button class="emotion-btn" onclick="pickEmotion(this,'😊 Bom')">😊 Bom</button>
+          <button class="emotion-btn" onclick="pickEmotion(this,'😐 Neutro')">😐 Neutro</button>
+          <button class="emotion-btn" onclick="pickEmotion(this,'😔 Difícil')">😔 Difícil</button>
+          <button class="emotion-btn" onclick="pickEmotion(this,'🌪 Turbulento')">🌪 Turbulento</button>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <div class="fq">Hora de dormir</div>
+          <input type="time" id="f-sleep" />
+        </div>
+        <div class="fgroup">
+          <div class="fq">Hora de acordar</div>
+          <input type="time" id="f-wake" />
+        </div>
+      </div>
+      <div class="fgroup">
+        <div class="fq">Tempo de sono</div>
+        <input type="text" id="f-sleep-dur" placeholder="ex: 7h30min" />
+      </div>
+      <div class="fgroup">
+        <div class="fq">O que sonhei essa noite?</div>
+        <div class="fhint">Portal para o inconsciente — sonhos e medos profundos</div>
+        <textarea id="f-dreams" placeholder="Descreva o sonho..."></textarea>
+      </div>
+    </div>
+
+    <!-- MANHÃ -->
+    <div class="fsec">
+      <div class="fsec-title"><span>☀️</span> Manhã</div>
+
+      <div class="fgroup">
+        <div class="fq">Como estou me sentindo hoje e por quê?</div>
+        <div class="fhint">Quais eventos ou pensamentos desencadearam essas emoções?</div>
+        <textarea id="f-m1" placeholder="Escreva livremente..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Pelo que sou grato a Deus hoje e por quê?</div>
+        <div class="fhint">A gratidão te ancora no presente e expande tua energia vital</div>
+        <div class="tag-list" id="gratos"></div>
+        <button class="btn-add" onclick="addTag('gratos','Gratidão...')">+ adicionar gratidão</button>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">O que não posso repetir de ontem?</div>
+        <div class="fhint">Um padrão, distração ou comportamento que te afastou de quem quer ser</div>
+        <textarea id="f-m3" placeholder="Padrão a quebrar..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">O que irei repetir de ontem com ainda mais intensidade?</div>
+        <div class="fhint">Uma atitude, hábito ou pensamento que te aproximou do teu propósito</div>
+        <textarea id="f-m4" placeholder="Atitude a amplificar..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Uma coisa que quero ser hoje, independente dos resultados</div>
+        <textarea id="f-m5" placeholder="Quem quero ser hoje..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Quais são minhas intenções para hoje?</div>
+        <div class="fhint">O que desejo fazer hoje?</div>
+        <textarea id="f-m6" placeholder="Minhas intenções..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">As duas principais tarefas que não posso deixar de fazer hoje</div>
+        <div class="fhint">O essencial. Não o urgente.</div>
+        <div class="tag-list" id="tarefas"></div>
+      </div>
+    </div>
+
+    <!-- NOITE -->
+    <div class="fsec">
+      <div class="fsec-title"><span>🌙</span> Noite</div>
+
+      <div class="fgroup">
+        <div class="fq">O que aconteceu hoje?</div>
+        <textarea id="f-n1" placeholder="Relato do dia..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Qual foi o momento mais significativo do meu dia e por quê?</div>
+        <div class="fhint">Esse é o tipo de memória que constrói tua nova identidade</div>
+        <textarea id="f-n2" placeholder="Momento marcante..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Quais foram meus micro resultados do dia?</div>
+        <div class="fhint">O que eu superei? Mesmo os internos: disciplina, foco, perdas</div>
+        <div class="tag-list" id="micros"></div>
+        <button class="btn-add" onclick="addTag('micros','Micro resultado...')">+ adicionar resultado</button>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">O que deixei de fazer hoje e por quê?</div>
+        <div class="fhint">Não é culpa, é diagnóstico e aprendizado. Seja honesto.</div>
+        <textarea id="f-n3" placeholder="Diagnóstico honesto..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Quais foram minhas maiores dificuldades do dia?</div>
+        <div class="fhint">O que elas tentam me ensinar? Identifique a origem: rejeição, fracasso, controle...</div>
+        <textarea id="f-n4" placeholder="Dificuldades e lições..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Um conhecimento que aprendi hoje</div>
+        <div class="fhint">Conhecimento novo sobre o mundo, estudo diário ou observação das coisas</div>
+        <textarea id="f-n5" placeholder="O que aprendi..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Qual conhecimento novo dos meus estudos integrei à vida real?</div>
+        <div class="fhint">Aprender é inútil se não muda comportamentos</div>
+        <textarea id="f-n6" placeholder="Conhecimento aplicado..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">O que posso melhorar em mim a partir da minha vivência de hoje?</div>
+        <div class="fhint">Comportamento, energia ou interação social. Transforme experiência em sabedoria.</div>
+        <textarea id="f-n7" placeholder="Melhoria identificada..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Quem estou me tornando, com base no padrão que vi hoje?</div>
+        <div class="fhint">A soma de tudo que fiz de certo e errado durante o dia te dirá a lógica de quem você foi.</div>
+        <textarea id="f-n8" placeholder="Quem estou me tornando..."></textarea>
+      </div>
+
+      <div class="fgroup">
+        <div class="fq">Algo me deixa ansioso para amanhã?</div>
+        <div class="fhint">Se sim, escreva e libere. A ansiedade é um pedido de preparo.</div>
+        <textarea id="f-n9" placeholder="Ansiedade ou preparo..."></textarea>
+      </div>
+    </div>
+
+    <!-- RESUMO -->
+    <div class="fsec">
+      <div class="fsec-title">Resumo do dia</div>
+      <div class="frow">
+        <div class="fgroup">
+          <div class="fq">Litros de água</div>
+          <input type="number" id="f-agua" step="0.5" min="0" max="10" placeholder="ex: 2.5" />
+        </div>
+        <div class="fgroup">
+          <div class="fq">Breathworks (min)</div>
+          <input type="number" id="f-breath" min="0" max="120" placeholder="minutos" />
+        </div>
+      </div>
+      <div class="fgroup">
+        <div class="fq">Conversa com Deus</div>
+        <textarea id="f-deus" placeholder="Oração, reflexão espiritual..." style="min-height:90px"></textarea>
+      </div>
+      <div class="fgroup">
+        <div class="fq">Pensamentos no papel</div>
+        <textarea id="f-pens" placeholder="Livre — tudo que queira registrar..." style="min-height:110px"></textarea>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- SAVING OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <div class="overlay-text" id="overlay-text">Salvando no Notion...</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ STATE ============
+let CFG = {token:'', dbId:'35c55d091dff808e9c4fd7ef216bbdc9', mode:'notion'};
+let entries = [];
+let emotion = '';
+let editId = null;
+
+// ============ INIT ============
+(function init(){
+  const s = localStorage.getItem('logos_cfg');
+  if(s){ CFG = JSON.parse(s); show('home'); loadHome(); }
+  else { show('cfg'); document.getElementById('cfg-db').value = CFG.dbId; }
+})();
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ============ CONFIG ============
+function saveConfig(){
+  const t = document.getElementById('cfg-token').value.trim();
+  const d = document.getElementById('cfg-db').value.trim().replace(/-/g,'');
+  if(!t){ showErr('Cole o token de integração (secret_...).'); return; }
+  if(!d || d.length < 30){ showErr('ID do banco inválido.'); return; }
+  CFG = {token:t, dbId:d, mode:'notion'};
+  localStorage.setItem('logos_cfg', JSON.stringify(CFG));
+  hideErr();
+  show('home');
+  loadHome();
+}
+
+function useLocal(){
+  CFG = {token:'', dbId:'', mode:'local'};
+  show('home');
+  loadHome();
+}
+
+function showErr(m){ const e=document.getElementById('cfg-err'); e.textContent=m; e.style.display='block'; }
+function hideErr(){ document.getElementById('cfg-err').style.display='none'; }
+
+// ============ HOME ============
+function loadHome(){
+  entries = JSON.parse(localStorage.getItem('logos_entries')||'[]');
+  const now = new Date();
+  document.getElementById('home-date').textContent = now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  renderEntries();
+  checkMemory();
+}
+
+function renderEntries(){
+  const list = document.getElementById('entries-list');
+  if(!entries.length){
+    list.innerHTML = '<div class="empty-state"><div class="empty-glyph">✦</div><p>Nenhuma entrada ainda.<br>Toque em + para começar o teu primeiro dia.</p></div>';
+    return;
+  }
+  list.innerHTML = entries.slice(0,30).map(e=>`
+    <div class="entry-card" onclick="openEntry('${e.id}')">
+      <div class="ec-row">
+        <div class="ec-name">${e.dateStr}</div>
+        <div class="ec-badge">${e.emotion||''}</div>
+      </div>
+      ${e.m1||e.n1 ? `<div class="ec-preview">${(e.m1||e.n1||'').slice(0,80)}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function checkMemory(){
+  const now = new Date();
+  const match = entries.find(e=>{
+    const d = new Date(e.date);
+    const days = (now-d)/(86400000);
+    return days>350 && days<380 && d.getDate()===now.getDate() && d.getMonth()===now.getMonth();
+  });
+  const card = document.getElementById('memory-card');
+  if(match){
+    const preview = match.m1||match.n1||match.pens||'';
+    document.getElementById('memory-text').textContent = preview ? `"${preview.slice(0,140)}..."` : `Você tinha uma entrada em ${match.dateStr}.`;
+    card.style.display='block';
+  } else { card.style.display='none'; }
+}
+
+// ============ ENTRY ============
+function openNew(){
+  editId = null;
+  document.getElementById('entry-title').textContent = 'Nova entrada — '+new Date().toLocaleDateString('pt-BR');
+  clearForm();
+  initDefaultTags();
+  show('entry');
+  document.getElementById('entry').querySelector('.entry-scroll').scrollTop=0;
+}
+
+function openEntry(id){
+  const e = entries.find(x=>x.id===id);
+  if(!e) return;
+  editId = id;
+  document.getElementById('entry-title').textContent = e.dateStr;
+  clearForm();
+  initDefaultTags();
+  // fill
+  emotion = e.emotion||'';
+  if(emotion) document.querySelectorAll('.emotion-btn').forEach(b=>{ if(b.dataset.val===emotion) b.classList.add('sel'); });
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el&&v!==undefined&&v!==null) el.value=v; };
+  set('f-sleep',e.sleep); set('f-wake',e.wake); set('f-sleep-dur',e.sleepDur); set('f-dreams',e.dreams);
+  set('f-m1',e.m1); set('f-m3',e.m3); set('f-m4',e.m4); set('f-m5',e.m5); set('f-m6',e.m6);
+  set('f-n1',e.n1); set('f-n2',e.n2); set('f-n3',e.n3); set('f-n4',e.n4); set('f-n5',e.n5);
+  set('f-n6',e.n6); set('f-n7',e.n7); set('f-n8',e.n8); set('f-n9',e.n9);
+  set('f-agua',e.agua); set('f-breath',e.breath); set('f-deus',e.deus); set('f-pens',e.pens);
+  fillTags('gratos', e.gratos||[], 'Gratidão...');
+  fillTags('micros', e.micros||[], 'Micro resultado...');
+  fillTags('tarefas', e.tarefas||['',''], ['Tarefa 1 (essencial)...','Tarefa 2 (essencial)...']);
+  show('entry');
+  document.getElementById('entry').querySelector('.entry-scroll').scrollTop=0;
+}
+
+function clearForm(){
+  emotion='';
+  document.querySelectorAll('.emotion-btn').forEach(b=>b.classList.remove('sel'));
+  ['f-sleep','f-wake','f-sleep-dur','f-dreams','f-m1','f-m3','f-m4','f-m5','f-m6',
+   'f-n1','f-n2','f-n3','f-n4','f-n5','f-n6','f-n7','f-n8','f-n9',
+   'f-agua','f-breath','f-deus','f-pens'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+}
+
+function initDefaultTags(){
+  fillTags('gratos',['','',''],'Gratidão...');
+  fillTags('micros',['',''],'Micro resultado...');
+  fillTags('tarefas',['',''],['Tarefa 1 (essencial)...','Tarefa 2 (essencial)...']);
+}
+
+function fillTags(listId, values, ph){
+  const list = document.getElementById(listId);
+  list.innerHTML='';
+  const n = Math.max(values.length, Array.isArray(ph)?ph.length:1);
+  for(let i=0;i<n;i++){
+    const row = document.createElement('div');
+    row.className='tag-row';
+    const inp = document.createElement('input');
+    inp.type='text';
+    inp.placeholder = Array.isArray(ph) ? (ph[i]||ph[ph.length-1]) : `${i+1}. ${ph}`;
+    inp.value = values[i]||'';
+    row.appendChild(inp);
+    list.appendChild(row);
+  }
+}
+
+function addTag(listId, ph){
+  const list=document.getElementById(listId);
+  const n=list.children.length+1;
+  const row=document.createElement('div');
+  row.className='tag-row';
+  const inp=document.createElement('input');
+  inp.type='text';
+  inp.placeholder=`${n}. ${ph}`;
+  row.appendChild(inp);
+  list.appendChild(inp.parentElement||row);
+  list.appendChild(row);
+  inp.focus();
+}
+
+function pickEmotion(btn, val){
+  document.querySelectorAll('.emotion-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  btn.dataset.val=val;
+  emotion=val;
+}
+
+function getTagVals(listId){
+  return Array.from(document.querySelectorAll(`#${listId} input`)).map(i=>i.value.trim()).filter(Boolean);
+}
+
+function collectData(){
+  const now = new Date();
+  const g = id => (document.getElementById(id)||{}).value||'';
+  return {
+    id: editId||Date.now().toString(),
+    date: now.toISOString(),
+    dateStr: now.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),
+    emotion,
+    sleep:g('f-sleep'), wake:g('f-wake'), sleepDur:g('f-sleep-dur'), dreams:g('f-dreams'),
+    m1:g('f-m1'), gratos:getTagVals('gratos'), m3:g('f-m3'), m4:g('f-m4'), m5:g('f-m5'), m6:g('f-m6'),
+    tarefas:getTagVals('tarefas'),
+    n1:g('f-n1'), n2:g('f-n2'), micros:getTagVals('micros'), n3:g('f-n3'), n4:g('f-n4'),
+    n5:g('f-n5'), n6:g('f-n6'), n7:g('f-n7'), n8:g('f-n8'), n9:g('f-n9'),
+    agua:g('f-agua'), breath:g('f-breath'), deus:g('f-deus'), pens:g('f-pens'),
+  };
+}
+
+async function saveEntry(){
+  const data = collectData();
+  setOverlay(true,'Salvando no Notion...');
+  let notionOk = false;
+  if(CFG.mode==='notion'){
+    notionOk = await pushToNotion(data);
+  }
+  saveLocal(data);
+  setOverlay(false);
+  if(CFG.mode==='notion'){
+    toast(notionOk ? '✦ Salvo no Notion com sucesso' : '⚠ Salvo localmente — verifique a conexão Notion');
+  } else {
+    toast('✦ Entrada salva localmente');
+  }
+  setTimeout(()=>goHome(), 1400);
+}
+
+// ============ NOTION API ============
+async function pushToNotion(d){
+  const p = (text,bold,italic,color)=>({
+    object:'block', type:'paragraph',
+    paragraph:{rich_text:[{type:'text', text:{content:text||''},
+      annotations:{bold:!!bold, italic:!!italic, color:color||'default'}}]}
+  });
+  const h2 = text=>({object:'block',type:'heading_2',heading_2:{rich_text:[{type:'text',text:{content:text}}]}});
+  const bullet = text=>({object:'block',type:'bulleted_list_item',bulleted_list_item:{rich_text:[{type:'text',text:{content:text}}]}});
+  const block = (q,hint,val)=>{
+    const arr=[p('— '+q,true,false,'yellow')];
+    if(hint) arr.push(p(hint,false,true,'gray'));
+    if(val) arr.push(p(val));
+    return arr;
+  };
+
+  const now = new Date(d.date);
+  const yr = (n)=>{ const x=new Date(now); x.setFullYear(x.getFullYear()+n); return x.toISOString(); };
+
+  const children = [
+    p(`Sono: ${d.sleep||'—'} → ${d.wake||'—'} | Duração: ${d.sleepDur||'—'}`),
+    ...block('O que sonhei essa noite?','Portal para o inconsciente — sonhos e medos profundos', d.dreams),
+    h2('☀️ Manhã'),
+    ...block('Como estou me sentindo hoje e por quê?','Quais eventos ou pensamentos desencadearam essas emoções?', d.m1),
+    h2('Gratidão'),
+    ...(d.gratos.length ? d.gratos.map(bullet) : [bullet('—')]),
+    ...block('O que não posso repetir de ontem?','Um padrão, distração ou comportamento que te afastou de quem quer ser', d.m3),
+    ...block('O que irei repetir com ainda mais intensidade?','Uma atitude que te aproximou do teu propósito', d.m4),
+    ...block('Uma coisa que quero ser hoje, independente dos resultados','', d.m5),
+    ...block('Quais são minhas intenções para hoje?','O que desejo fazer hoje?', d.m6),
+    h2('Tarefas essenciais'),
+    ...(d.tarefas.length ? d.tarefas.map(bullet) : [bullet('—')]),
+    h2('🌙 Noite'),
+    ...block('O que aconteceu hoje?','', d.n1),
+    ...block('Qual foi o momento mais significativo do meu dia?','Esse é o tipo de memória que constrói tua nova identidade', d.n2),
+    h2('Micro resultados'),
+    ...(d.micros.length ? d.micros.map(bullet) : [bullet('—')]),
+    ...block('O que deixei de fazer hoje e por quê?','Não é culpa, é diagnóstico e aprendizado. Seja honesto.', d.n3),
+    ...block('Quais foram minhas maiores dificuldades do dia?','O que elas tentam me ensinar?', d.n4),
+    ...block('Um conhecimento que aprendi hoje','', d.n5),
+    ...block('Qual conhecimento integrei à vida real?','Aprender é inútil se não muda comportamentos', d.n6),
+    ...block('O que posso melhorar em mim a partir de hoje?','Transforme experiência em sabedoria', d.n7),
+    ...block('Quem estou me tornando com base no padrão de hoje?','', d.n8),
+    ...block('Algo me deixa ansioso para amanhã?','A ansiedade é um pedido de preparo', d.n9),
+    h2('Resumo do dia'),
+    p(`Água: ${d.agua||'—'}L  |  Breathworks: ${d.breath||'—'} min`),
+    ...block('Conversa com Deus','', d.deus),
+    ...block('Pensamentos no papel','', d.pens),
+  ];
+
+  const props = {
+    Name:{title:[{text:{content:'🚀 '+d.dateStr}}]},
+    Data:{date:{start: now.toISOString()}},
+    'Lembrete 1º ano':{date:{start:yr(1)}},
+    'Lembrete 2º ano':{date:{start:yr(2)}},
+    'Lembrete 3º ano':{date:{start:yr(3)}},
+    'Lembrete 4º ano':{date:{start:yr(4)}},
+  };
+  if(d.emotion) props['Sentimento']={select:{name:d.emotion}};
+
+  try{
+    const res = await fetch('https://api.notion.com/v1/pages',{
+      method:'POST',
+      headers:{
+        'Authorization':'Bearer '+CFG.token,
+        'Content-Type':'application/json',
+        'Notion-Version':'2022-06-28'
+      },
+      body: JSON.stringify({
+        parent:{database_id: CFG.dbId},
+        properties: props,
+        children: children.slice(0,100)
+      })
+    });
+    const json = await res.json();
+    if(!res.ok){ console.error('Notion error:',json); return false; }
+    return true;
+  } catch(err){
+    console.error('Fetch error:',err);
+    return false;
+  }
+}
+
+// ============ LOCAL STORAGE ============
+function saveLocal(data){
+  const all = JSON.parse(localStorage.getItem('logos_entries')||'[]');
+  const i = all.findIndex(e=>e.id===data.id);
+  if(i>=0) all[i]=data; else all.unshift(data);
+  localStorage.setItem('logos_entries', JSON.stringify(all));
+  entries=all;
+}
+
+function goHome(){ show('home'); loadHome(); }
+
+// ============ UI HELPERS ============
+function setOverlay(show, text){
+  const el=document.getElementById('overlay');
+  if(text) document.getElementById('overlay-text').textContent=text;
+  el.classList.toggle('show',show);
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+</script>
+</body>
+</html>
